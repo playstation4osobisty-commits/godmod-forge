@@ -1,0 +1,25 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+group = 'ru.godmod'
+version = '1.0.0'
+base { archivesName = 'GodMode' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        client { workingDirectory project.file('run'); property 'forge.logging.markers', 'REGISTRIES'; property 'forge.logging.console.level', 'debug'; mods { godmod { source sourceSets.main } } }
+        server { workingDirectory project.file('run-server'); property 'forge.logging.console.level', 'debug'; mods { godmod { source sourceSets.main } } }
+    }
+}
+repositories { mavenCentral() }
+dependencies { minecraft 'net.minecraftforge:forge:1.20.1-47.2.0' }
+tasks.named('jar', Jar).configure { manifest { attributes(['Specification-Title':'godmod','Specification-Vendor':'GodMode','Specification-Version':'1','Implementation-Title':project.name,'Implementation-Version':project.jar.archiveVersion]) }; finalizedBy 'reobfJar' }
+
+// Compile Java sources as UTF-8 on Windows and other platforms.
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
